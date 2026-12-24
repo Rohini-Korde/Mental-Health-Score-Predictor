@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f4f6fb" />
+  <title>Mental Health Score Predictor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Mental Health Score Predictor home">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span class="brand-copy">
+          <strong>MENTAL HEALTH SCORE</strong>
+          <small>PREDICTOR</small>
+        </span>
+      </a>
+      <span class="header-status"><span class="status-dot"></span> SCORE PREDICTOR</span>
+    </header>
+
+    <main id="top">
+      <section class="intro">
+        <div class="intro-copy">
+          <p class="overline">DATA-DRIVEN SCORE ESTIMATION</p>
+          <h1>Mental Health Score <span>Predictor</span></h1>
+          <p class="subtitle">Predict your mental health score based on your digital habits, lifestyle, sleep, physical activity and perceived stress.</p>
+        </div>
+        <div class="intro-note">
+          <span class="note-icon" aria-hidden="true">✦</span>
+          <span>Model-predicted score<br />on a scale of 0 to 10.</span>
+        </div>
+      </section>
+
+      <div class="layout">
+        <aside class="result-card" aria-live="polite" aria-atomic="true">
+          <div class="result-topline">
+            <span class="result-kicker">PREDICTION OVERVIEW</span>
+            <span class="result-live"><span></span> LIVE RESULT</span>
+          </div>
+          <div class="result-inner" id="result-inner">
+            <div class="state state-idle" id="state-idle">
+              <div class="result-symbol" aria-hidden="true"><span>✳</span></div>
+              <p class="result-overline">MODEL-PREDICTED SCORE</p>
+              <h2 class="idle-label">Your Predicted Mental Health Score</h2>
+              <p class="idle-copy">Your model-generated mental health score out of 10 will appear here.</p>
+              <div class="result-divider"></div>
+              <p class="result-footnote">This prediction is for informational purposes only and is not a clinical diagnosis.</p>
+            </div>
+            <div class="state state-loading" id="state-loading" hidden>
+              <div class="loading-orbit"><span></span><i></i></div>
+              <p class="result-overline">PLEASE WAIT</p>
+              <h2 class="loading-label">Generating your prediction...</h2>
+              <p class="loading-copy">Your information is being processed by the prediction model.</p>
+            </div>
+            <div class="state state-result" id="state-result" hidden>
+              <p class="result-overline">YOUR PREDICTED MENTAL HEALTH SCORE</p>
+              <svg class="gauge" viewBox="0 0 240 160" aria-hidden="true">
+                <defs>
+                  <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#f28b78" />
+                    <stop offset="50%" stop-color="#f5c66d" />
+                    <stop offset="100%" stop-color="#65d6bd" />
+                  </linearGradient>
+                </defs>
+                <path class="gauge-track" d="M 30 140 A 100 100 0 0 1 210 140" />
+                <path class="gauge-fill" id="gauge-fill" d="M 30 140 A 100 100 0 0 1 210 140" />
+                <g class="gauge-ticks"></g>
+                <circle class="gauge-needle-hub" cx="120" cy="140" r="5" />
+              </svg>
+              <div class="score-readout">
+                <span class="score-number" id="score-number">0.00</span>
+                <span class="score-max">/ 10</span>
+              </div>
+              <p class="score-band" id="score-band">Model-predicted score</p>
+              <p class="score-context" id="score-context">Your model-generated mental health score out of 10 based on the details provided.</p>
+              <button type="button" class="reset-btn" id="reset-btn">Predict Again <span aria-hidden="true">↗</span></button>
+            </div>
+            <div class="state state-error" id="state-error" hidden>
+              <div class="error-icon" aria-hidden="true">!</div>
+              <p class="result-overline">SOMETHING WENT WRONG</p>
+              <h2 class="error-label" id="error-label">Unable to generate score</h2>
+              <p class="error-copy" id="error-copy"></p>
+              <button type="button" class="reset-btn" id="error-retry-btn">Try Again <span aria-hidden="true">↗</span></button>
+            </div>
+          </div>
+          <div class="result-bottom">
+            <span>MODEL-PREDICTED SCORE</span>
+            <span>0 — 10 SCALE</span>
+          </div>
+        </aside>
+
+        <section class="form-card" aria-labelledby="form-heading">
+          <div class="card-heading">
+            <div>
+              <p class="section-kicker">INPUT PARAMETERS</p>
+              <h2 id="form-heading">Enter Your Details</h2>
+            </div>
+            <span class="required-note">* Required fields</span>
+          </div>
+
+          <form id="predict-form" novalidate>
+            <fieldset class="group">
+              <legend><span class="step-number">01</span><span>About you</span></legend>
+              <div class="grid grid-3">
+                <div class="field">
+                  <label for="age">Age <span>*</span></label>
+                  <input type="number" id="age" name="age" min="6" max="100" step="1" required placeholder="e.g. 21" />
+                  <span class="hint">Between 6 and 100</span>
+                  <span class="error-msg" data-for="age"></span>
+                </div>
+                <div class="field">
+                  <label for="gender">Gender <span>*</span></label>
+                  <select id="gender" name="gender" required>
+                    <option value="" disabled selected hidden>Select gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                  </select>
+                  <span class="error-msg" data-for="gender"></span>
+                </div>
+                <div class="field">
+                  <label for="country">Country <span>*</span></label>
+                  <input type="text" id="country" name="country" list="country-list" required placeholder="e.g. India" autocomplete="off" />
+                  <datalist id="country-list">
+                    <option value="Other"></option>
+                    <option value="India"></option>
+                    <option value="USA"></option>
+                    <option value="Canada"></option>
+                    <option value="Australia"></option>
+                    <option value="UK"></option>
+                    <option value="Germany"></option>
+                    <option value="Mexico"></option>
+                    <option value="Turkey"></option>
+                    <option value="France"></option>
+                  </datalist>
+                  <span class="hint">You can type your country if it is not listed.</span>
+                  <span class="error-msg" data-for="country"></span>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="group">
+              <legend><span class="step-number">02</span><span>Study &amp; digital habits</span></legend>
+              <div class="grid grid-2">
+                <div class="field">
+                  <label for="academic_level">Academic level <span>*</span></label>
+                  <select id="academic_level" name="academic_level" required>
+                    <option value="" disabled selected hidden>Select academic level</option>
+                    <option value="High School">High School</option>
+                    <option value="Undergraduate">Undergraduate</option>
+                    <option value="Graduate">Graduate</option>
+                  </select>
+                  <span class="error-msg" data-for="academic_level"></span>
+                </div>
+                <div class="field">
+                  <label for="most_used_platform">Most-used platform <span>*</span></label>
+                  <select id="most_used_platform" name="most_used_platform" required>
+                    <option value="" disabled selected hidden>Select platform</option>
+                    <option value="Facebook">Facebook</option>
+                    <option value="LinkedIn">LinkedIn</option>
+                    <option value="Instagram">Instagram</option>
+                    <option value="Snapchat">Snapchat</option>
+                    <option value="Twitter">Twitter</option>
+                    <option value="YouTube">YouTube</option>
+                    <option value="TikTok">TikTok</option>
+                    <option value="LINE">LINE</option>
+                    <option value="KakaoTalk">KakaoTalk</option>
+                    <option value="VKontakte">VKontakte</option>
+                    <option value="WhatsApp">WhatsApp</option>
+                    <option value="WeChat">WeChat</option>
+                  </select>
+                  <span class="error-msg" data-for="most_used_platform"></span>
+                </div>
+                <div class="field">
+                  <label for="purpose_of_use">Primary purpose <span>*</span></label>
+                  <select id="purpose_of_use" name="purpose_of_use" required>
+                    <option value="" disabled selected hidden>Select purpose</option>
+                    <option value="Networking">Networking</option>
+                    <option value="Education">Education</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="News">News</option>
+                  </select>
+                  <span class="error-msg" data-for="purpose_of_use"></span>
+                </div>
+                <div class="field">
+                  <label for="avg_daily_usage_hours">Average daily screen time <span>*</span></label>
+                  <div class="unit-input">
+                    <input type="number" id="avg_daily_usage_hours" name="avg_daily_usage_hours" min="0" max="24" step="0.1" required placeholder="0.0" />
+                    <span class="unit">hours</span>
+                  </div>
+                  <span class="error-msg" data-for="avg_daily_usage_hours"></span>
+                </div>
+                <div class="field">
+                  <label for="daily_unlocks">Daily phone unlocks <span>*</span></label>
+                  <input type="number" id="daily_unlocks" name="daily_unlocks" min="0" step="1" required placeholder="e.g. 60" />
+                  <span class="hint">Approximate number per day</span>
+                  <span class="error-msg" data-for="daily_unlocks"></span>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="group">
+              <legend><span class="step-number">03</span><span>Lifestyle &amp; stress</span></legend>
+              <div class="grid grid-3">
+                <div class="field">
+                  <label for="study_hours">Study time / day <span>*</span></label>
+                  <div class="unit-input">
+                    <input type="number" id="study_hours" name="study_hours" min="0" max="24" step="0.1" required placeholder="0.0" />
+                    <span class="unit">hours</span>
+                  </div>
+                  <span class="error-msg" data-for="study_hours"></span>
+                </div>
+                <div class="field">
+                  <label for="physical_activity_hours">Physical activity / day <span>*</span></label>
+                  <div class="unit-input">
+                    <input type="number" id="physical_activity_hours" name="physical_activity_hours" min="0" max="24" step="0.1" required placeholder="0.0" />
+                    <span class="unit">hours</span>
+                  </div>
+                  <span class="error-msg" data-for="physical_activity_hours"></span>
+                </div>
+                <div class="field">
+                  <label for="sleep_hours_per_night">Sleep / night <span>*</span></label>
+                  <div class="unit-input">
+                    <input type="number" id="sleep_hours_per_night" name="sleep_hours_per_night" min="0" max="24" step="0.1" required placeholder="0.0" />
+                    <span class="unit">hours</span>
+                  </div>
+                  <span class="error-msg" data-for="sleep_hours_per_night"></span>
+                </div>
+                <div class="field field-span">
+                  <label for="stress_level">How would you rate your stress? <span>*</span></label>
+                  <div class="segmented" id="stress_level_group" data-name="stress_level" role="group" aria-label="Perceived stress level">
+                    <button type="button" class="seg-btn" data-value="Low" aria-pressed="false">Low</button>
+                    <button type="button" class="seg-btn" data-value="Medium" aria-pressed="false">Medium</button>
+                    <button type="button" class="seg-btn" data-value="High" aria-pressed="false">High</button>
+                    <button type="button" class="seg-btn" data-value="Very High" aria-pressed="false">Very High</button>
+                  </div>
+                  <input type="hidden" id="stress_level" name="stress_level" required />
+                  <span class="error-msg" data-for="stress_level"></span>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="form-footer">
+              <p class="privacy-note"><span aria-hidden="true">ⓘ</span> Your answers are used only to generate this prediction.</p>
+              <button type="submit" class="submit-btn" id="submit-btn">
+                <span class="btn-label">Predict Mental Health Score</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+                <span class="btn-spinner" aria-hidden="true"></span>
+              </button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <span>MENTAL HEALTH SCORE PREDICTOR</span>
+      <p>This prediction is for informational purposes only and is not a clinical diagnosis.</p>
+    </footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
